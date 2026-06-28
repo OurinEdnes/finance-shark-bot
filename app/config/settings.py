@@ -7,6 +7,7 @@ kredensial API agar tidak ditulis secara hardcode di dalam source code.
 """
 
 from pathlib import Path
+from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -23,6 +24,7 @@ class Settings(BaseSettings):
         AI_MODEL_NAME (str): Nama model AI yang digunakan (misal: "gemini-1.5-flash").
         DATABASE_URL (str): String koneksi database SQLAlchemy.
         GDRIVE_CREDENTIALS_PATH (str): Path ke file JSON service account Google.
+        GDRIVE_SERVICE_ACCOUNT_JSON (Optional[str]): Konten JSON string kredensial untuk deployment cloud.
         GDRIVE_ROOT_FOLDER_ID (str): ID folder root di Google Drive untuk backup.
         LOG_LEVEL (str): Tingkat pencatatan log (INFO, DEBUG, ERROR).
         TIMEZONE (str): Zona waktu scheduler (default: Asia/Jakarta).
@@ -39,6 +41,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite+aiosqlite:///./data/finance.db"
     
     GDRIVE_CREDENTIALS_PATH: str = "./service_account.json"
+    GDRIVE_SERVICE_ACCOUNT_JSON: Optional[str] = None
     GDRIVE_ROOT_FOLDER_ID: str = ""
     
     LOG_LEVEL: str = "INFO"

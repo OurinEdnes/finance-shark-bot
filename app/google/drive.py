@@ -6,6 +6,7 @@ folder FinanceBot (Receipts, Reports, Backups, Database), dan mengunggah file.
 """
 
 import os
+import json
 from pathlib import Path
 from typing import Optional, Dict
 from google.oauth2 import service_account
@@ -27,16 +28,24 @@ class GoogleDriveManager:
         self._authenticate()
 
     def _authenticate(self):
-        """Melakukan autentikasi menggunakan file service_account.json."""
-        cred_path = Path(settings.GDRIVE_CREDENTIALS_PATH)
-        if not cred_path.exists():
-            print(f"[GDrive] File kredensial {cred_path} tidak ditemukan. Mode offline diaktifkan.")
-            return
-
+        """Melakukan autentikasi menggunakan file atau environment variable JSON service account."""
         try:
-            creds = service_account.Credentials.from_service_account_file(
-                str(cred_path), scopes=SCOPES
-            )
+            creds = None
+            cred_path = Path(settings.GDRIVE_CREDENTIALS_PATH)
+            
+            # 1. Coba dari environment variable GDRIVE_SERVICE_ACCOUNT_JSON (Utama untuk Cloud/Railway)
+            if settings.GDRIVE_SERVICE_ACCOUNT_JSON and settings.GDRIVE_SERVICE_ACCOUNT_JSON.strip():
+                info_dict = json.loads(settings.GDRIVE_SERVICE_ACCOUNT_JSON)
+                creds = service_account.Credentials.from_service_account_info(info_dict, scopes=SCOPES)
+                print("[GDrive] Berhasil memuat kredensial dari environment variable GDRIVE_SERVICE_ACCOUNT_JSON.")
+            # 2. Coba dari file fisik service_account.json (Utama untuk lokal)
+            elif cred_path.exists():
+                creds = service_account.Credentials.from_service_account_file(str(cred_path), scopes=SCOPES)
+                print(f"[GDrive] Berhasil memuat kredensial dari file {cred_path}.")
+            else:
+                print(f"[GDrive] Kredensial tidak ditemukan (file {cred_path} atau env GDRIVE_SERVICE_ACCOUNT_JSON kosong). Mode offline diaktifkan.")
+                return
+
             self.service = build('drive', 'v3', credentials=creds, cache_discovery=False)
             print("[GDrive] Berhasil terhubung ke Google Drive API.")
         except Exception as e:
