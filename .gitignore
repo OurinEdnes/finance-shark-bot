@@ -1,0 +1,38 @@
+# ==========================================
+# 1. KREDENSIAL & RAHASIA (SANGAT KRUSIAL!)
+# ==========================================
+.env
+service_account.json
+*.json
+*.pem
+*.key
+
+# ==========================================
+# 2. FILE DATABASE & RUNTIME LOKAL
+# ==========================================
+data/
+uploads/
+reports/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# 3. PYTHON VIRTUAL ENVIRONMENT & CACHE
+# ==========================================
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# ==========================================
+# 4. OS & IDE SETTINGS
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
