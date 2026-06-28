@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: finance_shark_bot
+    restart: always  # Otomatis nyala kembali jika server restart atau bot crash
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data          # Persistensi database SQLite
+      - ./uploads:/app/uploads    # Penyimpanan sementara nota foto
+      - ./reports:/app/reports    # Penyimpanan sementara file laporan
+      - ./backups:/app/backups    # Penyimpanan arsip backup
+    environment:
+      - TZ=Asia/Jakarta
